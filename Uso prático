@@ -1,0 +1,10 @@
+Kali Linux
+# O Kali Linux é uma distribuição Linux gratuita e de código aberto focada em segurança cibernética, testes de invasão (pentest) 
+#e perícia digital. Desenvolvido e mantido pela empresa Offensive Security, ele é baseado no Debian e traz centenas 
+#de ferramentas de auditoria pré-instaladas e prontas para uso.
+
+
+#Explorando falhas no FTP
+msfconsole   # Chama o módulo msfconsole, ao aparecer > significa que você esta dentro do serviço
+search vsftpd   # chama a aplicação vsftpd
+info exploit/unix/ftp/vsftpd_234_backdoor  # informações sobre o serviço
