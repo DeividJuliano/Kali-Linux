@@ -200,7 +200,8 @@ sessions # validar a sessão criada
 sessions 1 # se conectar na sessão criada
 sysinfo #validar a sessão
 
-
+#Manter a conexão com o alvo invadido mesmo após a reinicialização
+# Será usado o scrip Persistence
 
 
 
