@@ -1,0 +1,12 @@
+#Ettercap
+
+#Ettercap é um conjunto abrangente de ferramentas para ataques Man in the Middle similar
+# Ao wireshark, vem instalado no kali, para usá-lo digite ettercap -G e enter na cli do Kali
+
+#vamos realizar o envenenamento de arp em que o tráfico de dados será redirecionado para o meu host
+#desmarque Sniffing at startup, Primary interface: eth0 e clique no simbolo de ok.
+#para scannear clique em host list ou na lupa scan for host. selecione os 2 alvos colocando como target 1 
+#e outro com target 2, para vizualizar clique no 3 pontinhos, Targets e Currents target clique em start
+# para iniciar o sniff.  Abra o wireshark para vizualizar o que está ocorrendo na rede.
+#agora vamos configurar o redirecionamento para isso use o comando abaixo no Kali
+sudo echo 1 > /proc/sys/net/ipv4/ip_forward  #talvez será necessário sudo su e depois o comando.
