@@ -9,4 +9,9 @@
 #e outro com target 2, para vizualizar clique no 3 pontinhos, Targets e Currents target clique em start
 # para iniciar o sniff.  Abra o wireshark para vizualizar o que está ocorrendo na rede.
 #agora vamos configurar o redirecionamento para isso use o comando abaixo no Kali
-sudo echo 1 > /proc/sys/net/ipv4/ip_forward  #talvez será necessário sudo su e depois o comando.
+sudo echo 1 > /proc/sys/net/ipv4/ip_forward  #talvez será necessário sudo su e depois o comando que irá redireconar 
+# o trafefego de rede através da alteração de tabela de roteamento. clique no simbolo global do ettercap e
+#selecione o serviço ARP poisoning e ok inicie o sniffing. Nesta cenário foi realizado o acesso a página 
+# http://192.168.0.107/dvwa/ no metasploit 2 através do navegador do win7 e o trafégo está sendo enviado para
+# a aplicação Ettercap no kali, em que foi possível vizualiazr a senha e usuário.
+
